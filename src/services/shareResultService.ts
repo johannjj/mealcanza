@@ -30,7 +30,8 @@ function isShareCancelled(error: unknown): boolean {
 export async function shareTextResult(message: string): Promise<boolean> {
   try {
     const outcome = await Share.share({ message });
-    if (outcome.action === Share.dismissedAction) {
+    // Web Share resolves without a result object.
+    if (outcome?.action === Share.dismissedAction) {
       return false;
     }
     return true;

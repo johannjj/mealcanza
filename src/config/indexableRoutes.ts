@@ -20,6 +20,8 @@ export const indexableRoutes: IndexableRoute[] = [
   { path: routes.vivienda, priority: 0.9, changefreq: 'weekly' },
   { path: routes.mortgage, priority: 0.9, changefreq: 'weekly' },
   { path: routes.refinance, priority: 0.8, changefreq: 'monthly' },
+  { path: routes.prepayment, priority: 0.8, changefreq: 'monthly' },
+  { path: routes.propertyYield, priority: 0.8, changefreq: 'monthly' },
   { path: routes.affordability, priority: 0.8, changefreq: 'monthly' },
   { path: routes.incomeRequired, priority: 0.8, changefreq: 'monthly' },
   { path: routes.learn, priority: 0.7, changefreq: 'monthly' },

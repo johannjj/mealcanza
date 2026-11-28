@@ -1,9 +1,11 @@
+import { Share } from 'react-native';
 import { appConfig } from '@/config/appConfig';
 import {
   buildAffordabilityShareMessage,
   buildIncomeRequiredShareMessage,
   buildMortgageShareMessage,
   buildRefinanceShareMessage,
+  shareTextResult,
 } from '@/services/shareResultService';
 
 describe('shareResultService messages', () => {
@@ -13,6 +15,17 @@ describe('shareResultService messages', () => {
   afterEach(() => {
     (appConfig as { appUrl: string }).appUrl = originalAppUrl;
     (appConfig as { appDownloadUrl: string }).appDownloadUrl = originalDownload;
+  });
+
+  it('acepta una operación Web Share exitosa que resuelve sin objeto', async () => {
+    const share = jest.spyOn(Share, 'share').mockImplementationOnce(async () => {
+      return undefined as unknown as Awaited<ReturnType<typeof Share.share>>;
+    });
+    try {
+      await expect(shareTextResult('Comparación')).resolves.toBe(true);
+    } finally {
+      share.mockRestore();
+    }
   });
 
   it('mortgage no incluye renta ni otros créditos', () => {

@@ -59,7 +59,7 @@ export function HomeScreen() {
                 icon={tool.icon}
                 label={tool.label}
                 description={tool.description}
-                onPress={() => router.push(tool.route)}
+                href={tool.route}
               />
             ))}
           </ResponsiveGrid>

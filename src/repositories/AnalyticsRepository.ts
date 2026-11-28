@@ -12,6 +12,8 @@ import type { AffordabilityScoreStatus } from '@/utils/affordabilityScore';
 export type CalculatorAnalyticsType =
   | 'mortgage'
   | 'refinance'
+  | 'prepayment'
+  | 'real_estate_investment'
   | 'affordability'
   | 'income-required';
 
@@ -39,6 +41,21 @@ export type AnalyticsEvent =
       shareMethod?: AnalyticsShareMethod;
     }
   | { name: 'related_calculator_opened'; from: CalculatorAnalyticsType; to: CalculatorAnalyticsType }
+  | {
+      name: 'scenario_compared' | 'amortization_viewed' | 'projection_viewed';
+      type: CalculatorAnalyticsType;
+      scenario:
+        | 'base'
+        | 'lower_payment'
+        | 'shorter_term'
+        | 'payoff'
+        | 'current'
+        | 'offer_1'
+        | 'offer_2'
+        | 'offer_3'
+        | 'conservative'
+        | 'optimistic';
+    }
   | { name: 'history_opened'; type: CalculatorAnalyticsType }
   /** @deprecated Preferir calculator_completed — no enviar a GA para evitar duplicados */
   | { name: 'simulation_completed'; type: CalculatorAnalyticsType }

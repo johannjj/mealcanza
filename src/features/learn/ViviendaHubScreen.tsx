@@ -1,12 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { ToolAccessButton } from '@/modules/suite/components/ToolAccessButton';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { PageContainer } from '@/components/layout/PageContainer';
 import { PageSeo } from '@/components/seo/PageSeo';
 import { Breadcrumbs, breadcrumbsToSeo } from '@/components/ui/Breadcrumbs';
 import { Heading } from '@/components/ui/Heading';
-import { ToolAccessButton } from '@/modules/suite/components/ToolAccessButton';
+
 import { housingTools } from '@/config/modules';
 import { navCopy } from '@/constants/copy';
 import { seoPages } from '@/constants/seo';
@@ -21,8 +21,6 @@ const breadcrumbs = [
 ];
 
 export function ViviendaHubScreen() {
-  const router = useRouter();
-
   return (
     <>
       <PageSeo
@@ -45,7 +43,7 @@ export function ViviendaHubScreen() {
               icon={tool.icon}
               label={tool.label}
               description={tool.description}
-              onPress={() => router.push(tool.route)}
+              href={tool.route}
             />
           ))}
         </View>

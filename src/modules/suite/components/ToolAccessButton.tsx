@@ -1,4 +1,5 @@
 import { Platform, Pressable, StyleSheet, Text, View, type PressableStateCallbackType } from 'react-native';
+import { Link, type Href } from 'expo-router';
 import { layout } from '@/theme/layout';
 import { colors, radius, spacing } from '@/theme';
 
@@ -6,18 +7,19 @@ type Props = {
   icon: string;
   label: string;
   description?: string;
-  onPress: () => void;
+  onPress?: () => void;
+  href?: Href;
 };
 
 function isHovered(state: PressableStateCallbackType): boolean {
   return Boolean((state as PressableStateCallbackType & { hovered?: boolean }).hovered);
 }
 
-export function ToolAccessButton({ icon, label, description, onPress }: Props) {
-  return (
+export function ToolAccessButton({ icon, label, description, onPress, href }: Props) {
+  const control = (
     <Pressable
       onPress={onPress}
-      accessibilityRole="button"
+      accessibilityRole={href ? 'link' : 'button'}
       accessibilityLabel={description ? `${label}. ${description}` : label}
       style={(state) => [
         styles.button,
@@ -37,6 +39,13 @@ export function ToolAccessButton({ icon, label, description, onPress }: Props) {
         ›
       </Text>
     </Pressable>
+  );
+  return href ? (
+    <Link href={href} asChild>
+      {control}
+    </Link>
+  ) : (
+    control
   );
 }
 

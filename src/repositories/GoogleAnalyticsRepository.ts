@@ -53,6 +53,14 @@ export class GoogleAnalyticsRepository implements AnalyticsRepository {
       case 'related_calculator_opened':
         await this.trackRelatedCalculatorOpened(event.from, event.to);
         return;
+      case 'scenario_compared':
+      case 'amortization_viewed':
+      case 'projection_viewed':
+        trackEvent(event.name, {
+          calculator_type: toGaCalculatorType(event.type),
+          scenario: event.scenario,
+        });
+        return;
       case 'history_opened':
         await this.trackHistoryOpened(event.type);
         return;

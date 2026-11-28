@@ -238,7 +238,7 @@ export function MortgageSimulatorScreen() {
               result={result}
               values={submittedValues}
               ufValue={uf.value}
-              ufDate={uf.date}
+              ufDate={uf.sourceDate}
               compareRows={compareRows}
               score={score}
             />

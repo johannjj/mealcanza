@@ -25,7 +25,9 @@ export function UfRateBanner({ uf, loading }: Props) {
   return (
     <View style={styles.banner}>
       <Text style={styles.ufLine}>
-        UF actual: {formatCLP(uf.value)} — actualizada al {formatDateCL(uf.date)}
+        {uf.sourceDate
+          ? `UF publicada: ${formatCLP(uf.value)} · ${formatDateCL(uf.sourceDate)}`
+          : `UF referencial: ${formatCLP(uf.value)} · sin fecha de publicación verificada`}
       </Text>
       {uf.source === 'fallback' ? (
         <Text style={styles.warning}>{mortgageCopy.ufFallbackWarning}</Text>

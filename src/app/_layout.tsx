@@ -46,6 +46,8 @@ export default function RootLayout() {
         <Stack.Screen name="vivienda/index" options={{ headerShown: false }} />
         <Stack.Screen name="vivienda/simular-credito" options={{ headerShown: false }} />
         <Stack.Screen name="vivienda/refinanciar" options={{ headerShown: false }} />
+        <Stack.Screen name="vivienda/prepago-hipotecario" options={{ headerShown: false }} />
+        <Stack.Screen name="vivienda/rentabilidad-inmobiliaria" options={{ headerShown: false }} />
         <Stack.Screen name="vivienda/capacidad-de-pago" options={{ headerShown: false }} />
         <Stack.Screen name="vivienda/cuanto-deberia-ganar" options={{ headerShown: false }} />
         <Stack.Screen name="aprende/index" options={{ headerShown: false }} />

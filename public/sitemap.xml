@@ -67,8 +67,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mealcanza.cl/vivienda/prepago-hipotecario</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mealcanza.cl/vivienda/refinanciar</loc>
-    <lastmod>2026-07-11</lastmod>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mealcanza.cl/vivienda/rentabilidad-inmobiliaria</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

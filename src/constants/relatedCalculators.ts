@@ -16,6 +16,18 @@ const catalog: Record<CalculatorAnalyticsType, RelatedCalculator> = {
     description: 'Estima el dividendo con propiedad, pie, tasa y plazo.',
     route: routes.mortgage,
   },
+  real_estate_investment: {
+    id: 'real_estate_investment',
+    title: 'Rentabilidad inmobiliaria',
+    description: 'Estima el rendimiento del arriendo y el flujo de caja.',
+    route: routes.propertyYield,
+  },
+  prepayment: {
+    id: 'prepayment',
+    title: 'Prepago hipotecario',
+    description: 'Compara reducir el plazo o el dividendo al abonar a capital.',
+    route: routes.prepayment,
+  },
   refinance: {
     id: 'refinance',
     title: 'Refinanciamiento',
@@ -39,6 +51,8 @@ const catalog: Record<CalculatorAnalyticsType, RelatedCalculator> = {
 const relatedMap: Record<CalculatorAnalyticsType, CalculatorAnalyticsType[]> = {
   mortgage: ['income-required', 'affordability'],
   refinance: ['affordability', 'mortgage'],
+  prepayment: ['mortgage', 'refinance'],
+  real_estate_investment: ['mortgage', 'prepayment', 'refinance'],
   affordability: ['mortgage', 'income-required'],
   'income-required': ['mortgage', 'affordability'],
 };

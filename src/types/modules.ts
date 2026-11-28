@@ -7,6 +7,8 @@ export type ModuleStatus = 'active' | 'coming_soon';
 export type HousingRoute =
   | '/vivienda/simular-credito'
   | '/vivienda/refinanciar'
+  | '/vivienda/prepago-hipotecario'
+  | '/vivienda/rentabilidad-inmobiliaria'
   | '/vivienda/capacidad-de-pago'
   | '/vivienda/cuanto-deberia-ganar';
 

@@ -9,6 +9,7 @@ const BRAND_ALTERNATE_NAME = '¿Me alcanza?';
 const WEB_APPLICATIONS: Record<string, string> = {
   [routes.mortgage]: 'Simulador de crédito hipotecario',
   [routes.refinance]: 'Simulador de refinanciamiento hipotecario',
+  [routes.propertyYield]: 'Calculadora de rentabilidad inmobiliaria',
   [routes.affordability]: 'Calculadora de capacidad de pago',
   [routes.incomeRequired]: 'Calculadora de renta necesaria para vivienda',
 };
