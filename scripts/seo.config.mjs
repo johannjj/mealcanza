@@ -30,6 +30,8 @@ export const routeOverrides = {
   '/vivienda': { priority: 0.9, changefreq: 'weekly' },
   '/vivienda/simular-credito': { priority: 0.9, changefreq: 'weekly' },
   '/vivienda/refinanciar': { priority: 0.8, changefreq: 'monthly' },
+  '/vivienda/prepago-hipotecario': { priority: 0.8, changefreq: 'monthly' },
+  '/vivienda/rentabilidad-inmobiliaria': { priority: 0.8, changefreq: 'monthly' },
   '/vivienda/capacidad-de-pago': { priority: 0.8, changefreq: 'monthly' },
   '/vivienda/cuanto-deberia-ganar': { priority: 0.8, changefreq: 'monthly' },
   '/aprende': { priority: 0.7, changefreq: 'monthly' },

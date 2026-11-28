@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/ui/Card';
 import { StatusBadge } from '@/components/ui/StatusBadge';
@@ -23,27 +23,22 @@ function isSameCalendarDay(isoDate: string): boolean {
 
 export function UfHeroCard() {
   const [uf, setUf] = useState<UfValue | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      setUf(await getCurrentUf());
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    let active = true;
+    void getCurrentUf().then((value) => {
+      if (active) startTransition(() => setUf(value));
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  const isFallback = uf?.source === 'fallback';
-  const updatedToday = uf ? isSameCalendarDay(uf.date) : false;
+  const publishedDate = uf?.sourceDate;
+  const updatedToday = publishedDate ? isSameCalendarDay(publishedDate) : false;
 
   return (
     <Card style={styles.card}>
-      {loading ? (
+      {!uf ? (
         <View style={styles.loading}>
           <View style={styles.placeholder}>
             <Text style={styles.ufLabel}>{homeCopy.heroUfLabel}</Text>
@@ -59,18 +54,24 @@ export function UfHeroCard() {
           <View style={styles.main}>
             <Text style={styles.ufLabel}>{homeCopy.heroUfLabel}</Text>
             <Text style={styles.ufValue} accessibilityRole="text">
-              {uf ? formatCLP(uf.value) : '—'}
+              {formatCLP(uf.value)}
             </Text>
             <Text style={styles.meta}>
-              {updatedToday && !isFallback
+              {updatedToday
                 ? homeCopy.heroUpdatedToday
-                : `${homeCopy.heroUpdated}: ${uf ? formatDateCL(uf.date) : '—'}`}
+                : publishedDate
+                  ? `${homeCopy.heroUpdated}: ${formatDateCL(publishedDate)}`
+                  : 'Sin fecha de publicación verificada'}
             </Text>
-            <Text style={styles.meta}>{homeCopy.heroSource}</Text>
+            <Text style={styles.meta}>
+              {uf.source === 'mindicador'
+                ? homeCopy.heroSource
+                : 'Referencia de respaldo del simulador'}
+            </Text>
           </View>
           <StatusBadge
-            label={isFallback ? homeCopy.heroReferential : homeCopy.heroUpdated}
-            tone={isFallback ? 'warning' : 'success'}
+            label={publishedDate ? homeCopy.heroUpdated : homeCopy.heroReferential}
+            tone={publishedDate ? 'success' : 'warning'}
           />
         </View>
       )}

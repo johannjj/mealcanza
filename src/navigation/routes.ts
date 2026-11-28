@@ -4,6 +4,8 @@ export const routes = {
   vivienda: '/vivienda',
   mortgage: '/vivienda/simular-credito',
   refinance: '/vivienda/refinanciar',
+  prepayment: '/vivienda/prepago-hipotecario',
+  propertyYield: '/vivienda/rentabilidad-inmobiliaria',
   affordability: '/vivienda/capacidad-de-pago',
   incomeRequired: '/vivienda/cuanto-deberia-ganar',
   learn: '/aprende',

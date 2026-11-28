@@ -17,6 +17,20 @@ export const housingTools: readonly HousingTool[] = [
     route: routes.refinance,
   },
   {
+    id: 'prepayment',
+    icon: '🏦',
+    label: 'Prepago hipotecario',
+    description: 'Compara cuánto ahorrarías al reducir el dividendo o el plazo.',
+    route: routes.prepayment,
+  },
+  {
+    id: 'property-yield',
+    icon: '🏢',
+    label: 'Rentabilidad inmobiliaria',
+    description: 'Evalúa el arriendo, los gastos, el flujo y el patrimonio de una propiedad.',
+    route: routes.propertyYield,
+  },
+  {
     id: 'affordability',
     icon: '📊',
     label: 'Capacidad de pago',

@@ -44,10 +44,20 @@ El Measurement ID es público (va en el bundle web). No es un secreto.
 | `result_shared` | `calculator_type`, `share_method` |
 | `related_calculator_opened` | `source_calculator`, `target_calculator` |
 | `history_opened` | `calculator_type` |
+| `scenario_compared` | `calculator_type`, `scenario` |
+| `amortization_viewed` | `calculator_type`, `scenario` |
+| `projection_viewed` | `calculator_type`, `scenario` |
 
-`calculator_type`: `mortgage` \| `refinance` \| `affordability` \| `income_required`  
+`calculator_type`: `mortgage` \| `refinance` \| `affordability` \| `income_required` \| `prepayment` \| `real_estate_investment`
+
 `result_status`: `comfortable` \| `reasonable` \| `tight` \| `risky`  
 `share_method`: `native` \| `web`
+
+Prepago utiliza `page_view` para las visitas, `calculator_started` en la primera interacción y `calculator_completed` después de una simulación válida. Marca `calculator_completed` como evento clave en la propiedad GA4. Usa `calculator_type=prepayment` para analizar esta herramienta. Los eventos de detalle admiten solamente `base`, `lower_payment`, `shorter_term` o `payoff` en `scenario`.
+
+En refinanciamiento, `calculator_started` ocurre al interactuar y `calculator_completed` al obtener una simulación válida con valores efectivos distintos de la última. Los eventos de detalle envían `calculator_type=refinance` y `scenario` con uno de `current`, `offer_1`, `offer_2` u `offer_3`. Los enlaces a otras calculadoras usan origen y destino categóricos.
+
+Rentabilidad usa `calculator_type=real_estate_investment`. `scenario_compared` y `projection_viewed` solo añaden `scenario=base|conservative|optimistic`. La apertura se registra cuando se despliega la proyección y la finalización al calcular un conjunto distinto de supuestos normalizados. Los enlaces envían los identificadores de origen y destino. Rentabilidad calcula en memoria y no incorpora historial ni un botón para compartir los resultados.
 
 ## Qué NO se envía
 

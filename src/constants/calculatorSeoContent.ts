@@ -66,17 +66,17 @@ export const refinanceFaqs: Faq[] = [
   {
     question: '¿El ahorro mensual garantiza que conviene refinanciar?',
     answer:
-      'No. Debes sumar costos (notaría, impuestos, comisiones) y ver en cuántos meses recuperas ese gasto con el ahorro.',
+      'Una cuota menor puede aumentar el costo total si extiendes el plazo. Compara todos los pagos futuros e incluye gastos y seguros.',
   },
   {
     question: '¿Qué tasa nueva debo usar?',
     answer:
-      'Una tasa cotizada o referencial actual. Si aún no tienes oferta, prueba escenarios conservadores y optimistas.',
+      'Usa la tasa anual nominal de tu oferta. Los valores iniciales del simulador son hipotéticos y sirven para explorar el cálculo.',
   },
   {
     question: '¿Se incluyen todos los costos del banco?',
     answer:
-      'No. Ingresas un costo estimado. Valida siempre el detalle con la institución antes de firmar.',
+      'Ingresa cada gasto informado por el acreedor y elige si se paga al contado o se financia. Confirma la comisión de prepago y el saldo con el certificado de liquidación.',
   },
 ];
 
@@ -99,6 +99,8 @@ export const affordabilityFaqs: Faq[] = [
 ];
 
 export const mortgageRelatedLinks = [
+  { label: 'Calcular la rentabilidad de una propiedad en arriendo', href: routes.propertyYield },
+  { label: 'Simular un prepago hipotecario', href: routes.prepayment },
   { label: '¿Qué es la UF en Chile?', href: routes.learnUf },
   { label: 'Refinanciar crédito hipotecario', href: routes.refinance },
   { label: 'Carga financiera del dividendo', href: routes.learnLoad },
@@ -113,8 +115,8 @@ export const incomeRelatedLinks = [
 ];
 
 export const refinanceRelatedLinks = [
-  { label: 'Cuándo conviene refinanciar', href: routes.learnRefinance },
-  { label: 'Simular crédito', href: routes.mortgage },
+  { label: 'Guía para refinanciar un crédito hipotecario', href: routes.learnRefinance },
+  { label: 'Cómo funciona la UF en Chile', href: routes.learnUf },
 ];
 
 export const affordabilityRelatedLinks = [
@@ -158,30 +160,21 @@ export const mortgageExplainer = {
 };
 
 export const refinanceExplainer = {
-  title: 'Cómo funciona',
-  intro:
-    'El simulador compara tu crédito vigente con un escenario de refinanciamiento usando la misma lógica de cuota fija (sistema francés).',
+  title: 'Cuándo conviene refinanciar un crédito hipotecario',
+  whatItCalculates:
+    'Compara el dividendo, los intereses, los seguros, el costo total y el plazo frente a hasta tres ofertas.',
+  dataUsed:
+    'Usa tasa nominal fija y cuotas mensuales calculadas por sistema francés. Los gastos al contado se suman una vez al inicio. Los gastos financiados se incorporan al nuevo capital y se pagan a través de las cuotas.',
+  howToRead:
+    'Para comparar, se resta del total pagado el dinero adicional recibido. La recuperación definitiva es el primer mes desde el cual el ahorro acumulado cubre los gastos y se mantiene hasta el término de ambos créditos. Para medirla se carga el gasto inicial y se excluye de los pagos la parte del capital asociada al gasto financiado y al dinero adicional, manteniendo sus intereses.',
+  limitations:
+    'Estimaciones en la misma moneda contractual, con seguros constantes, sin descuento a valor presente ni proyección de la UF. Confirma el saldo, los intereses devengados, la comisión y los gastos en el certificado de liquidación y en la oferta del acreedor.',
   sections: [
     {
-      heading: 'Cómo se compara el dividendo',
-      body: 'Se toma el saldo pendiente, la tasa actual y el plazo restante para estimar el dividendo de hoy. Luego se aplica la nueva tasa y plazo para obtener el dividendo refinanciado.',
-    },
-    {
-      heading: 'Cuándo compensa refinanciar',
-      body: 'Conviene mirar el ahorro mensual junto con el costo estimado de refinanciar. Si el ahorro es alto y recuperas el gasto en pocos meses, el escenario suele ser más atractivo.',
-    },
-    {
-      heading: 'Costos a considerar',
-      body: 'Notaría, impuestos, comisiones y otros gastos bancarios pueden reducir el beneficio real. Ingresa un costo referencial y valida el detalle con tu institución.',
+      heading: 'Reducir el dividendo o el plazo',
+      body: 'Extender el plazo puede bajar la cuota de inmediato y aumentar el total que pagas. Para distinguir ambos efectos, compara el costo total y la diferencia mensual por separado.',
     },
   ] as ExplainerSection[],
-  whatItCalculates:
-    'Estima el nuevo dividendo y el ahorro mensual si refinanciaras con otra tasa.',
-  dataUsed: 'Saldo, dividendo actual, tasas, plazo restante y costo estimado de refinanciar.',
-  howToRead:
-    'El dato principal es el ahorro mensual. Revisa en cuántos meses recuperarías el costo.',
-  limitations:
-    'No incluye todos los costos bancarios reales ni garantiza condiciones de refinanciamiento.',
 };
 
 export const affordabilityExplainer = {

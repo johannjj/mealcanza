@@ -50,10 +50,24 @@ export const seoPages = {
     path: routes.mortgage,
     type: 'website',
   },
+  propertyYield: {
+    title: 'Calculadora de rentabilidad inmobiliaria | Me Alcanza',
+    description:
+      'Calcula la rentabilidad bruta y neta de una propiedad en Chile. Compara arriendo, vacancia, gastos, crédito, flujo de caja y patrimonio en UF o pesos.',
+    path: routes.propertyYield,
+    type: 'website',
+  },
+  prepayment: {
+    title: 'Simulador de prepago hipotecario en Chile | Me Alcanza',
+    description:
+      'Calcula cuánto ahorrarías al prepagar tu crédito hipotecario. Compara reducir el plazo o el dividendo en UF o pesos, incluyendo la comisión.',
+    path: routes.prepayment,
+    type: 'website',
+  },
   refinance: {
     title: 'Refinanciar crédito hipotecario en Chile | Me Alcanza',
     description:
-      'Compara tu crédito hipotecario con una nueva tasa. Estima el ahorro mensual y en cuántos meses recuperarías el costo de refinanciar.',
+      'Compara hasta tres ofertas de refinanciamiento hipotecario en Chile. Calcula dividendo, plazo, costo total, gastos y ahorro en UF o pesos.',
     path: routes.refinance,
     type: 'website',
   },

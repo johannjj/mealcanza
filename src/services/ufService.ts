@@ -45,6 +45,8 @@ async function fetchUfFromApi(): Promise<UfValue> {
     return {
       value,
       date: first?.fecha ?? new Date().toISOString(),
+      sourceDate:
+        first?.fecha && Number.isFinite(Date.parse(first.fecha)) ? first.fecha : undefined,
       source: 'mindicador',
     };
   } finally {
